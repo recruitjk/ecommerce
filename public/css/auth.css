@@ -1,0 +1,209 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Times New Roman", serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #020316;
+}
+
+/* ======================
+   NIGHT BACKGROUND
+====================== */
+
+.wrapper-night {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at bottom, #0a1a3a, #020316 70%);
+    z-index: 1;
+}
+
+/* STARS */
+.stars, .stars2 {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    animation: moveStars linear infinite;
+}
+
+.stars {
+    background-image: radial-gradient(2px 2px at 20px 30px, white, transparent),
+                      radial-gradient(2px 2px at 80px 120px, white, transparent),
+                      radial-gradient(1px 1px at 200px 150px, white, transparent);
+    background-size: 300px 300px;
+    animation-duration: 80s;
+}
+
+.stars2 {
+    background-image: radial-gradient(1px 1px at 50px 90px, #bcdcff, transparent),
+                      radial-gradient(1px 1px at 150px 40px, #bcdcff, transparent);
+    background-size: 200px 200px;
+    animation-duration: 120s;
+    opacity: 0.6;
+}
+
+@keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: -1000px 1000px; }
+}
+
+/* CLOUDS */
+.clouds {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.02),
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+    animation: cloudMove 60s linear infinite;
+    opacity: 0.25;
+}
+
+@keyframes cloudMove {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(50%); }
+}
+
+/* ======================
+   AUTH CARD
+====================== */
+
+.auth-wrapper {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BLUE PANEL */
+.auth-card {
+    width: 420px;
+    padding: 40px 30px;
+    background: linear-gradient(180deg, #0a0f6b, #050831);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    animation: fadeUp 1s ease;
+}
+
+/* LOGO FLOAT */
+.logo {
+    width: 80px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.auth-card h2 {
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* BUTTON */
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    color: #fff;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-card button:hover {
+    background: #222;
+    transform: scale(1.03);
+}
+
+/* LOGIN LINK */
+.login-link {
+    margin-top: 15px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #6db3ff;
+    text-decoration: none;
+}
+
+/* ======================
+   ANIMATIONS
+====================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.auth-card button {
+    background: transparent;
+    border: 1px solid #fff;
+}
+
+/* ======================
+   LOGIN EXTRA TEXT
+====================== */
+
+.login-extra {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-extra .text-white {
+    color: #ffffff;
+}
+
+.link-blue {
+    color: #4da6ff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link-blue:hover {
+    text-decoration: underline;
+    color: #7fc0ff;
+}
+
+.link-blue:hover {
+    text-shadow: 0 0 6px rgba(77,166,255,0.7);
+}
